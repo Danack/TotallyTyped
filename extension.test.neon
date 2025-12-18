@@ -1,0 +1,27 @@
+services:
+    -
+        class: PhpStanReturnTypes\Configuration\ExtensionConfiguration
+        arguments:
+            analyzedClasses:
+                - "*Controller"
+            requiredSubtypeType: "PhpStanReturnTypes\Tests\Responses\ResponseType"
+
+    -
+        class: PhpStanReturnTypes\Analyser\ReturnTypeAnalyser
+
+    -
+        class: PhpStanReturnTypes\Rules\ReturnTypeValidationRule
+        arguments:
+            analyser: @PhpStanReturnTypes\Analyser\ReturnTypeAnalyser
+            config: @PhpStanReturnTypes\Configuration\ExtensionConfiguration
+        tags:
+            - phpstan.rules.rule
+
+    -
+        class: PhpStanReturnTypes\Rules\ClassMethodReturnTypeValidationRule
+        arguments:
+            analyser: @PhpStanReturnTypes\Analyser\ReturnTypeAnalyser
+            config: @PhpStanReturnTypes\Configuration\ExtensionConfiguration
+        tags:
+            - phpstan.rules.rule
+

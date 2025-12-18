@@ -1,0 +1,35 @@
+services:
+    -
+        class: PhpStanReturnTypes\Configuration\ExtensionConfiguration
+        arguments:
+            # List of class names or patterns to analyze
+            # Empty array means analyze all classes
+            # Supports patterns: "*Controller" matches classes ending with Controller
+            #                    "App\\*" matches classes in App namespace
+            analyzedClasses: []
+            
+            # Return types must be a subtype of this type (class or interface name)
+            # Set to null to disable this check
+            requiredSubtypeType: null
+
+    -
+        class: PhpStanReturnTypes\Analyser\ReturnTypeAnalyser
+        arguments:
+            reflectionProvider: @reflectionProvider
+
+    -
+        class: PhpStanReturnTypes\Rules\ReturnTypeValidationRule
+        arguments:
+            analyser: @PhpStanReturnTypes\Analyser\ReturnTypeAnalyser
+            config: @PhpStanReturnTypes\Configuration\ExtensionConfiguration
+        tags:
+            - phpstan.rules.rule
+
+    -
+        class: PhpStanReturnTypes\Rules\ClassMethodReturnTypeValidationRule
+        arguments:
+            analyser: @PhpStanReturnTypes\Analyser\ReturnTypeAnalyser
+            config: @PhpStanReturnTypes\Configuration\ExtensionConfiguration
+        tags:
+            - phpstan.rules.rule
+
