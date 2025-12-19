@@ -59,7 +59,7 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
                 13,
             ],
             [
-                'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() declares return type PhpStanReturnTypes\Tests\Responses\OkResponse but returns PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, which are incompatible types.',
+                'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() return type should be the exact type PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, not the parent type PhpStanReturnTypes\Tests\Responses\OkResponse.',
                 19,
             ],
             [
@@ -90,7 +90,7 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
                     13,
                 ],
                 [
-                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() declares return type PhpStanReturnTypes\Tests\Responses\OkResponse but returns PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, which are incompatible types.',
+                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() return type should be the exact type PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, not the parent type PhpStanReturnTypes\Tests\Responses\OkResponse.',
                     19,
                 ],
                 [
@@ -121,7 +121,7 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
                     13,
                 ],
                 [
-                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() declares return type PhpStanReturnTypes\Tests\Responses\OkResponse but returns PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, which are incompatible types.',
+                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() return type should be the exact type PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, not the parent type PhpStanReturnTypes\Tests\Responses\OkResponse.',
                     19,
                 ],
                 [
@@ -202,7 +202,7 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
                 ],
                 // Parent type errors should still appear
                 [
-                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() declares return type PhpStanReturnTypes\Tests\Responses\OkResponse but returns PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, which are incompatible types.',
+                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() return type should be the exact type PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, not the parent type PhpStanReturnTypes\Tests\Responses\OkResponse.',
                     19,
                 ],
                 [

@@ -31,7 +31,7 @@ class ClassMethodReturnTypeValidationRuleTest extends RuleTestCase
                 13,
             ],
             [
-                'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() declares return type PhpStanReturnTypes\Tests\Responses\OkResponse but returns PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, which are incompatible types.',
+                'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() return type should be the exact type PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, not the parent type PhpStanReturnTypes\Tests\Responses\OkResponse.',
                 19,
             ],
             [
@@ -48,15 +48,8 @@ class ClassMethodReturnTypeValidationRuleTest extends RuleTestCase
     public function testWorksControllerHasNoErrors(): void
     {
         // WorksController methods all have return types, so no errors should be reported
-        // Note: PHPStan analyzes all files in the directory, so ErrorsController errors
-        // will also appear. We include them in expected errors, but the key point is
-        // that WorksController itself should have no errors.
+        // PHPStan only analyzes the files we explicitly pass to analyse()
         $this->analyse([__DIR__ . '/../WorksController.php'], [
-            // ErrorsController is also analyzed, so we expect its error
-            [
-                'Method ErrorsController::foo1() must have a return type specified.',
-                7,
-            ],
             // No errors expected for WorksController methods (they all have return types)
         ]);
     }
