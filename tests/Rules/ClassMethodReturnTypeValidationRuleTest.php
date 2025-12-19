@@ -25,13 +25,13 @@ class ClassMethodReturnTypeValidationRuleTest extends RuleTestCase
         // foo2: Parent type instead of exact type (OkResponse vs SpecificOkResponse)
         // foo3: Incomplete union type (OkResponse vs OkResponse|ErrorResponse)
         // foo4: Incompatible type (OkResponse vs stdClass)
-        $this->analyse([__DIR__ . '/../ErrorsController.php'], [
+        $this->analyse([__DIR__ . '/../fixtures/ErrorsController.php'], [
             [
                 'Method PhpStanReturnTypes\Tests\ErrorsController::foo1() must have a return type specified.',
                 13,
             ],
             [
-                'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() return type should be the exact type PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, not the parent type PhpStanReturnTypes\Tests\Responses\OkResponse.',
+                'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() declares return type PhpStanReturnTypes\Tests\Responses\OkResponse but returns PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, which are incompatible types.',
                 19,
             ],
             [
@@ -49,7 +49,7 @@ class ClassMethodReturnTypeValidationRuleTest extends RuleTestCase
     {
         // WorksController methods all have return types, so no errors should be reported
         // PHPStan only analyzes the files we explicitly pass to analyse()
-        $this->analyse([__DIR__ . '/../WorksController.php'], [
+        $this->analyse([__DIR__ . '/../fixtures/WorksController.php'], [
             // No errors expected for WorksController methods (they all have return types)
         ]);
     }
@@ -57,13 +57,13 @@ class ClassMethodReturnTypeValidationRuleTest extends RuleTestCase
     public function testParentTypeControllerDetectsParentTypes(): void
     {
         // ParentTypeController has methods that return parent types instead of exact types
-        $this->analyse([__DIR__ . '/../ParentTypeController.php'], [
+        $this->analyse([__DIR__ . '/../fixtures/ParentTypeController.php'], [
             [
                 'Method PhpStanReturnTypes\Tests\Responses\ParentTypeController::getResponse() return type should be the exact type PhpStanReturnTypes\Tests\Responses\OkResponse, not the parent type object.',
                 9,
             ],
             [
-                'Method PhpStanReturnTypes\Tests\Responses\ParentTypeController::getTypedResponse() return type should be the exact type PhpStanReturnTypes\Tests\Responses\OkResponse, not the parent type PhpStanReturnTypes\Tests\Responses\ResponseType.',
+                'Method PhpStanReturnTypes\Tests\Responses\ParentTypeController::getTypedResponse() declares return type PhpStanReturnTypes\Tests\Responses\ResponseType but returns PhpStanReturnTypes\Tests\Responses\OkResponse, which are incompatible types.',
                 15,
             ],
         ]);
@@ -73,7 +73,7 @@ class ClassMethodReturnTypeValidationRuleTest extends RuleTestCase
     {
         // Test edge cases: void, never, mixed types
         // These should be handled gracefully without false positives
-        $this->analyse([__DIR__ . '/../EdgeCaseController.php'], [
+        $this->analyse([__DIR__ . '/../fixtures/EdgeCaseController.php'], [
             // void methods without returns are valid
             // mixed types are intentionally vague and should pass
             // never types are valid (they never return)

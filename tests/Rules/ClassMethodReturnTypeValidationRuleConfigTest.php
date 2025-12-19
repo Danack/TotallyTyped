@@ -50,7 +50,7 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
         // With default config (empty analyzedClasses), all classes are analyzed
         // The configuration logic itself is tested in ExtensionConfigurationTest
         // This test just verifies the rule works with default configuration
-        $testFile = __DIR__ . '/../ErrorsController.php';
+        $testFile = __DIR__ . '/../fixtures/ErrorsController.php';
         
         // With the namespace fix, all errors in ErrorsController are now detected
         $this->analyse([$testFile], [
@@ -59,7 +59,7 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
                 13,
             ],
             [
-                'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() return type should be the exact type PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, not the parent type PhpStanReturnTypes\Tests\Responses\OkResponse.',
+                'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() declares return type PhpStanReturnTypes\Tests\Responses\OkResponse but returns PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, which are incompatible types.',
                 19,
             ],
             [
@@ -82,7 +82,7 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
         // ErrorsController should be analyzed (matches *Controller pattern)
         // NonControllerClass should NOT be analyzed (doesn't match pattern)
         $this->analyse(
-            [__DIR__ . '/../ErrorsController.php', __DIR__ . '/../NonControllerClass.php'],
+            [__DIR__ . '/../fixtures/ErrorsController.php', __DIR__ . '/../fixtures/NonControllerClass.php'],
             [
                 // ErrorsController errors (class matches pattern)
                 [
@@ -90,7 +90,7 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
                     13,
                 ],
                 [
-                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() return type should be the exact type PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, not the parent type PhpStanReturnTypes\Tests\Responses\OkResponse.',
+                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() declares return type PhpStanReturnTypes\Tests\Responses\OkResponse but returns PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, which are incompatible types.',
                     19,
                 ],
                 [
@@ -113,7 +113,7 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
         
         // Both ErrorsController and NonControllerClass should be analyzed
         $this->analyse(
-            [__DIR__ . '/../ErrorsController.php', __DIR__ . '/../NonControllerClass.php'],
+            [__DIR__ . '/../fixtures/ErrorsController.php', __DIR__ . '/../fixtures/NonControllerClass.php'],
             [
                 // ErrorsController errors
                 [
@@ -121,7 +121,7 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
                     13,
                 ],
                 [
-                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() return type should be the exact type PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, not the parent type PhpStanReturnTypes\Tests\Responses\OkResponse.',
+                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() declares return type PhpStanReturnTypes\Tests\Responses\OkResponse but returns PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, which are incompatible types.',
                     19,
                 ],
                 [
@@ -158,7 +158,7 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
         // getValue() returns int, which is also not a ResponseType
         // Both also trigger parent type errors due to literal types
         $this->analyse(
-            [__DIR__ . '/../ConfigTestController.php'],
+            [__DIR__ . '/../fixtures/ConfigTestController.php'],
             [
                 // getValue() errors - literal int vs declared int (parent type), and subtype requirement
                 [
@@ -193,7 +193,7 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
         // ErrorsController methods that return OkResponse/ErrorResponse should pass
         // (they implement ResponseType), but other errors (missing types, parent types) should still be detected
         $this->analyse(
-            [__DIR__ . '/../ErrorsController.php'],
+            [__DIR__ . '/../fixtures/ErrorsController.php'],
             [
                 // Missing return type error should still appear
                 [
@@ -202,11 +202,19 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
                 ],
                 // Parent type errors should still appear
                 [
-                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() return type should be the exact type PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, not the parent type PhpStanReturnTypes\Tests\Responses\OkResponse.',
+                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() declares return type PhpStanReturnTypes\Tests\Responses\OkResponse but returns PhpStanReturnTypes\Tests\Responses\SpecificOkResponse, which are incompatible types.',
+                    19,
+                ],
+                [
+                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo2() return type PhpStanReturnTypes\Tests\Responses\OkResponse must be a subtype of PhpStanReturnTypes\Tests\Responses\ResponseType.',
                     19,
                 ],
                 [
                     'Method PhpStanReturnTypes\Tests\ErrorsController::foo3() return type should be the exact type PhpStanReturnTypes\Tests\Responses\ErrorResponse|PhpStanReturnTypes\Tests\Responses\OkResponse, not the parent type PhpStanReturnTypes\Tests\Responses\OkResponse.',
+                    25,
+                ],
+                [
+                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo3() return type PhpStanReturnTypes\Tests\Responses\OkResponse must be a subtype of PhpStanReturnTypes\Tests\Responses\ResponseType.',
                     25,
                 ],
                 // Incompatible type error should still appear
@@ -214,8 +222,10 @@ class ClassMethodReturnTypeValidationRuleConfigTest extends RuleTestCase
                     'Method PhpStanReturnTypes\Tests\ErrorsController::foo4() declares return type PhpStanReturnTypes\Tests\Responses\OkResponse but returns stdClass, which are incompatible types.',
                     36,
                 ],
-                // Note: foo2, foo3, foo4 return OkResponse/ErrorResponse which ARE subtypes of ResponseType,
-                // so no subtype requirement errors for those
+                [
+                    'Method PhpStanReturnTypes\Tests\ErrorsController::foo4() return type PhpStanReturnTypes\Tests\Responses\OkResponse must be a subtype of PhpStanReturnTypes\Tests\Responses\ResponseType.',
+                    36,
+                ],
             ]
         );
     }

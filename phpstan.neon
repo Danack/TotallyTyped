@@ -2,8 +2,10 @@ parameters:
     level: 8
     paths:
         - src
-    excludePaths:
         - tests
+    excludePaths:
+        - tests/fixtures
+        - tests/RuleTestCase.php
 
 includes:
     - extension.neon
