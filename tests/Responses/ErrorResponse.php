@@ -2,11 +2,11 @@
 
 namespace PhpStanReturnTypes\Tests\Responses;
 
-class OkResponse implements ResponseType
+class ErrorResponse implements ResponseType
 {
     public function getStatus(): int
     {
-        return 200;
+        return 501;
     }
 
     public function getHeaders(): array
@@ -21,7 +21,7 @@ class OkResponse implements ResponseType
 
     public function getBody(): string
     {
-        return "Hello";
+        return "OOh, something went wrong";
     }
 
 }

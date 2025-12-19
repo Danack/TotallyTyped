@@ -3,6 +3,13 @@
     "description": "PHPStan extension to validate return types are specified, exact, and meet contracts",
     "type": "phpstan-extension",
     "license": "MIT",
+    "keywords": [
+        "phpstan",
+        "phpstan-extension",
+        "static-analysis",
+        "return-types",
+        "type-safety"
+    ],
     "require": {
         "php": "^8.1",
         "phpstan/phpstan": "^1.10"
@@ -30,6 +37,11 @@
     "config": {
         "allow-plugins": {
             "phpstan/extension-installer": true
-        }
+        },
+        "sort-packages": true
+    },
+    "support": {
+        "issues": "https://github.com/danack/totally-typed/issues",
+        "source": "https://github.com/danack/totally-typed"
     }
 }
