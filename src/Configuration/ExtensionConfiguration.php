@@ -27,6 +27,20 @@ class ExtensionConfiguration
      */
     public function shouldAnalyzeClass(string $className): bool
     {
+        // Always exclude the extension's own namespace to prevent self-analysis
+        if (str_starts_with($className, 'PhpStanReturnTypes\\')) {
+            // Only analyze test classes in the extension's namespace
+            if (str_starts_with($className, 'PhpStanReturnTypes\\Tests\\')) {
+                // If no classes specified, analyze test classes
+                if (empty($this->analyzedClasses)) {
+                    return true;
+                }
+            } else {
+                // Exclude extension's own source code (non-test classes)
+                return false;
+            }
+        }
+        
         // If no classes specified, analyze all classes
         if (empty($this->analyzedClasses)) {
             return true;

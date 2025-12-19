@@ -215,8 +215,6 @@ class ReturnTypeAnalyser
                 // Use the first variant's return type (most common case)
                 return $variants[0]->getReturnType();
             }
-            
-            return null;
         } catch (\Throwable $e) {
             // If we can't get the reflection, return null
             return null;
